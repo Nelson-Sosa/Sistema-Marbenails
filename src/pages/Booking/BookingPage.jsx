@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { Helmet } from 'react-helmet-async'
 import { startOfDay } from 'date-fns'
 import {
   CalendarPlus,
@@ -148,7 +149,16 @@ export default function BookingPage() {
   // ── Success Screen ────────────────────────────────────────────────────────
   if (confirmedBooking) {
     return (
-      <div className="max-w-2xl mx-auto py-8 px-4 text-center space-y-6">
+      <>
+        <Helmet>
+          <title>Turno Confirmado - MarbeNails</title>
+          <meta 
+            name="description" 
+            content="Tu turno ha sido reservado con éxito. ¡Te esperamos en MarbeNails!" 
+          />
+        </Helmet>
+        
+        <div className="max-w-2xl mx-auto py-8 px-4 text-center space-y-6">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-emerald-500/15 text-emerald-400 shadow-lg">
           <CheckCircle className="h-9 w-9" />
         </div>
@@ -209,12 +219,30 @@ export default function BookingPage() {
             Ver más servicios
           </Button>
         </div>
-      </div>
+        </div>
+      </>
     )
   }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 pb-16">
+    <>
+      <Helmet>
+        <title>Agenda tu Turno Online - MarbeNails</title>
+        <meta 
+          name="description" 
+          content="Reservá tu turno online para uñas y belleza. Elegí tu servicio, día y horario en minutos. ¡Agenda ahora en MarbeNails!" 
+        />
+        <meta property="og:title" content="Agenda tu Turno Online - MarbeNails" />
+        <meta 
+          property="og:description" 
+          content="Reservá tu turno online para uñas y belleza. ¡Elegí día y horario!" 
+        />
+        <meta property="og:image" content="https://marbenails-f2537.web.app/LogoMarbenails.jpeg" />
+        <meta property="og:url" content="https://marbenails-f2537.web.app/reservar" />
+        <meta property="og:type" content="website" />
+      </Helmet>
+
+      <div className="max-w-4xl mx-auto space-y-8 pb-16">
       {/* ── Page Header ──────────────────────────────────────────────────────── */}
       <div className="space-y-1">
         <div className="flex items-center gap-2.5">
@@ -375,6 +403,7 @@ export default function BookingPage() {
           )}
         </div>
       )}
-    </div>
+      </div>
+    </>
   )
 }
